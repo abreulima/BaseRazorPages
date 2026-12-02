@@ -6,12 +6,12 @@ using Models;
 
 namespace Services
 {
-    public class DifficultyService
+    public class DifficultyServices
     {
 
         private readonly DifficulltyRepository _difficulltyRepository;
 
-        public DifficultyService(DifficulltyRepository difficulltyRepository)
+        public DifficultyServices(DifficulltyRepository difficulltyRepository)
         { 
             _difficulltyRepository = difficulltyRepository;
         }

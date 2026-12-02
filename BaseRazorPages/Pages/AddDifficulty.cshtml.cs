@@ -13,8 +13,8 @@ namespace BaseRazorPages.Pages
         [Required]
         public string Name { get; set; }
 
-        private readonly DifficultyService _difficultyService;
-        public AddDifficultyModel(DifficultyService difficultyService)
+        private readonly DifficultyServices _difficultyService;
+        public AddDifficultyModel(DifficultyServices difficultyService)
         {
             _difficultyService = difficultyService;
         }

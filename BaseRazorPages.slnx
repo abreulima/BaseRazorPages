@@ -3,4 +3,5 @@
   <Project Path="Models/Models.csproj" />
   <Project Path="Repositories/Repositories.csproj" />
   <Project Path="Services/Services.csproj" />
+  <Project Path="Utils/Helpers.csproj" Id="4b60c4b7-966b-4935-ac45-38e604e8a415" />
 </Solution>

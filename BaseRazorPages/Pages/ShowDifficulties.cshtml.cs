@@ -8,9 +8,9 @@ namespace BaseRazorPages.Pages
     public class ShowDifficultiesModel : PageModel
     {
 
-        private readonly DifficultyService _difficultyService;
+        private readonly DifficultyServices _difficultyService;
 
-        public ShowDifficultiesModel(DifficultyService difficultyService)
+        public ShowDifficultiesModel(DifficultyServices difficultyService)
         { 
             _difficultyService = difficultyService;
         }

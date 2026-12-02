@@ -1,0 +1,36 @@
+﻿@page
+@model BaseRazorPages.Pages.AddRecipeModel
+@{
+}
+
+<form method="post">
+
+    <div>
+        <label>Nome da receita</label>
+        <input asp-for="Recipe.Name" />
+    </div>
+
+    <div class="ingredient">
+        <select name="Recipe.Ingredients[0].Id">
+            <option value="">Selecionar ingrediente</option>
+
+            @foreach (var ingredient in Model.AvailableIngredients)
+            {
+                <option value="@ingredient.Id">
+                    @ingredient.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    </div>
+
+    <button type="button" onclick="addIngredient()">
+        + Adicionar ingrediente
+    </button>
+
+    <button type="submit">
+        Guardar receita
+    </button>
+
+</form>

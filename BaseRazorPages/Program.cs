@@ -17,15 +17,18 @@ namespace BaseRazorPages
             builder.Services.AddScoped<UserRepository>();   // Num projeto real, user AddScoped
             builder.Services.AddScoped<UserService>();      // Num projeto real, usar UserScoped
 
-
             builder.Services.AddScoped<IngredientRepository>();
             builder.Services.AddScoped<IngredientsServices>();
 
             builder.Services.AddScoped<DifficulltyRepository>();
-            builder.Services.AddScoped<DifficultyService>();
+            builder.Services.AddScoped<DifficultyServices>();
 
             builder.Services.AddScoped<RecipeRepository>();
             builder.Services.AddScoped<RecipeService>();
+
+            builder.Services.AddScoped<CategoryRepository>();
+            builder.Services.AddScoped<CategoryServices>();
+
 
             builder.Services.AddHttpContextAccessor();
 

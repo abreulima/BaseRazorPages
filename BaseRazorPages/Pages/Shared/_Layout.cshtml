@@ -1,34 +1,39 @@
 ﻿@inject IHttpContextAccessor HttpContextAccessor
 
-
-<!DOCTYPE html>
-
+<!doctype html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width" />
-    <title>@ViewBag.Title</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <link rel="stylesheet" href="~/site.css" /> -->
+    <script src="https://cdn.jsdelivr.net/npm/@@tailwindcss/browser@4"></script>
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="/Index">Index</a></li>
-            <li><a href="/About">About</a></li>
-            <li><a href="/AddUser">Add User</a></li>
 
-            @if (!string.IsNullOrEmpty(HttpContextAccessor.HttpContext.Session.GetString("UserName")))
-            {
-                <li><a href="/Logout">Sair</a></li>
-            }
-            else
-            {
-                <li><a href="/Login">Entrar</a></li>
-            }
+    <div class="">
 
-            <li><a href="/ShowDifficulties">Mostrar Dificuldades</a></li>
-        </ul>
-    </nav>
-    <div>
+        <div>
+            Logo
+        </div>
+
+        <div class="flex gap-2">
+            <a>Home</a>
+            <a>Home</a>
+            <a>Home</a>
+            <a>Home</a>
+            <a>Home</a>
+        </div>
+
+        <a class="bg-indigo-500 text-white p-2 rounded hover:bg-white hover:text-indigo-500">
+            Entrar
+        </a>
+
+
+    </div>
+
+    <div class="bg-red-500">
         @RenderBody()
     </div>
+
 </body>
 </html>

@@ -16,6 +16,7 @@ namespace BaseRazorPages.Pages
         public RecipeModel(RecipeService recipeService)
         {
             _recipeService = recipeService;
+
         }
 
         public void OnGet()

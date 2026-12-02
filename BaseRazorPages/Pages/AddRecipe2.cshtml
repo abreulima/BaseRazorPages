@@ -1,0 +1,71 @@
+﻿@page
+@model BaseRazorPages.Pages.AddRecipe2Model
+
+@{
+}
+
+<script>
+    let ingredientIndex = 1;
+
+    function addIngredient() {
+
+        const container = document.getElementById("ingredients");
+
+        const div = document.createElement("div");
+
+        div.className = "ingredient";
+
+        div.innerHTML = `
+            <select name="Recipe.Ingredients[${ingredientIndex}].Id">
+                ${document.querySelector('#ingredients select').innerHTML}
+            </select>
+
+            <button type="button"
+                    onclick="this.parentElement.remove()">
+                -
+            </button>
+        `;
+
+        container.appendChild(div);
+
+        ingredientIndex++;
+    }
+</script>
+
+<form method="post">
+@Html.AntiForgeryToken()
+
+    <label for="name">Nome da Receita</label>
+    <input name="Recipe.Name" />
+
+    <select asp-for="CategoryID">
+        @foreach (var category in Model.Categories)
+        {
+            <option value="@category.Id">@category.Name</option>
+        }
+    </select>
+
+    <select asp-for="DifficultyId">
+        @foreach (var difficulty in Model.Difficulties)
+        {
+            <option value="@difficulty.Id">@difficulty.Name</option>
+        }
+    </select>
+
+    <div id="ingredients">
+        <select name="Recipe.Ingredients[0].Id">
+            @foreach (var ingredient in Model.AvaiableIngredients)
+            {
+                <option value="@ingredient.Id">@ingredient.Name</option>
+            }
+        </select>
+    </div>
+
+    <button type="button" onclick="addIngredient()">
+        + Adicionar ingrediente
+    </button>
+
+
+    <button type="submit">Enviar Receita</button>
+
+</form>

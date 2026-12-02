@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using Models;
 using Microsoft.Extensions.Configuration;
+using Helpers;
 
 namespace Repositories
 {
@@ -24,7 +25,7 @@ namespace Repositories
             List<User> users = new List<User>();
 
             SqlConnection sqlConnection = new SqlConnection(connString);
-            SqlCommand sqlCommand = new SqlCommand("SELECT name, password, isAdmin FROM Users", sqlConnection);
+            SqlCommand sqlCommand = new SqlCommand("SELECT firstName, password, isAdmin FROM Users", sqlConnection);
 
             sqlConnection.Open();
 
@@ -47,10 +48,12 @@ namespace Repositories
        public void AddUser(User user)
         {
             SqlConnection sqlConnection = new SqlConnection(connString);
-            SqlCommand sqlCommand = new SqlCommand("INSERT INTO Users (name, password) VALUES (@name, @password)", sqlConnection);
+            SqlCommand sqlCommand = new SqlCommand("INSERT INTO Users (firstName, password) VALUES (@name, @password)", sqlConnection);
+
+            string hashedPassword = HashHelper.GenerateHash(user.Password);
 
             sqlCommand.Parameters.AddWithValue("@name", user.Name);
-            sqlCommand.Parameters.AddWithValue("@password", user.Password);
+            sqlCommand.Parameters.AddWithValue("@password", hashedPassword);
 
             sqlConnection.Open();
             sqlCommand.ExecuteNonQuery();

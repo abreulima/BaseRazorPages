@@ -28,7 +28,7 @@ namespace Repositories
             List<Ingredient> ingredients = new List<Ingredient>();
 
             SqlConnection sqlConnection = new SqlConnection(connString);
-            SqlCommand sqlCommand = new SqlCommand("SELECT id, name FROM Ingredients", sqlConnection);
+            SqlCommand sqlCommand = new SqlCommand("SELECT ID, ingredient FROM Ingredients", sqlConnection);
 
             sqlConnection.Open();
 
@@ -43,10 +43,6 @@ namespace Repositories
                 };
                 ingredients.Add(ingredient);
             }
-
-
-            sqlCommand = new SqlCommand("SELECT id, name FROM Ingredients", sqlConnection);
-
 
             sqlConnection.Close();
 

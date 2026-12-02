@@ -28,7 +28,7 @@ namespace Repositories
             List<Difficulty> difficulties = new List<Difficulty>();
 
             SqlConnection sqlConnection = new SqlConnection(connString);
-            SqlCommand sqlCommand = new SqlCommand("SELECT id, name FROM Difficulty", sqlConnection);
+            SqlCommand sqlCommand = new SqlCommand("SELECT ID, difficult FROM Difficulties", sqlConnection);
 
             sqlConnection.Open();
 
@@ -51,7 +51,7 @@ namespace Repositories
         public void AddDifficult(Difficulty difficulty)
         {
             SqlConnection sqlConnection = new SqlConnection(connString);
-            SqlCommand sqlCommand = new SqlCommand("Insert into Difficulty values (@name)", sqlConnection);
+            SqlCommand sqlCommand = new SqlCommand("Insert into Difficulties values (@name)", sqlConnection);
             sqlCommand.Parameters.AddWithValue("@name", difficulty.Name);
 
             sqlConnection.Open();

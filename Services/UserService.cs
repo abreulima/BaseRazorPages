@@ -1,5 +1,6 @@
 ﻿using Models;
 using Repositories;
+using Helpers;
 
 namespace Services
 {
@@ -45,8 +46,10 @@ namespace Services
 
         public User? TryLogin(string name, string password)
         {
+            string hashedPassword = HashHelper.GenerateHash(password);
+
             User? user = GetUserByName(name);
-            if (user != null && user.Password == password)
+            if (user != null && user.Password == hashedPassword)
             {
                 return user;
             }
